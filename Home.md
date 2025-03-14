@@ -30,7 +30,7 @@ A current issue with biomedical and health research is the lack of diversity in 
 ### Steps
 
 ### Workflow
-
+![](images/workflow.png)
 
 ### Importance of Tasks
 * Accessing All of Us cloud
