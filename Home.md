@@ -9,8 +9,8 @@ Because any external bioinformatic tools must be used within the All of Us Resea
 
 ### Citations
 1. Andrew P Boughton, Ryan P Welch, Matthew Flickinger, Peter VandeHaar, Daniel Taliun, Gonçalo R Abecasis, Michael Boehnke, LocusZoom.js: interactive and embeddable visualization of genetic association study results, Bioinformatics, Volume 37, Issue 18, September 2021, Pages 3017–3018, https:/doi.org/10.1093/bioinformatics/btab186. 
-2. Barbeira, A. N., Dickinson, S. P., Bonazzola, R., Zheng, J., Wheeler, H. E., Torres, J. M., Torstenson, E. S., Shah, K. P., Garcia, T., Edwards, T. L., Stahl, E. A., Huckins, L. M., GTEx Consortium, Nicolae, D. L., Cox, N. J., & Im, H. K. (2018). Exploring the phenotypic consequences of tissue specific gene expression variation inferred from GWAS summary statistics. Nature communications, 9(1), 1825. https://doi.org/10.1038/s41467-018-03621-1
-3. Turner S (2018). “qqman: an R package for visualizing GWAS results using Q-Q and manhattan plots.” The Journal of Open Source Software. [doi:10.21105/joss.00731](https://doi.org/10.21105/joss.00731). 
+1. Barbeira, A. N., Dickinson, S. P., Bonazzola, R., Zheng, J., Wheeler, H. E., Torres, J. M., Torstenson, E. S., Shah, K. P., Garcia, T., Edwards, T. L., Stahl, E. A., Huckins, L. M., GTEx Consortium, Nicolae, D. L., Cox, N. J., & Im, H. K. (2018). Exploring the phenotypic consequences of tissue specific gene expression variation inferred from GWAS summary statistics. Nature communications, 9(1), 1825. https://doi.org/10.1038/s41467-018-03621-1
+1. Turner S (2018). “qqman: an R package for visualizing GWAS results using Q-Q and manhattan plots.” The Journal of Open Source Software. [doi:10.21105/joss.00731](https://doi.org/10.21105/joss.00731). 
 
 ## Context
 A current issue with biomedical and health research is the lack of diversity in data, the limited access to comprehensive and varied data, and assuming that a treatment can work for every type of person. All Of Us can aid in solving this issue by creating a cloud-centric approach for accessing genomic and phenotypic data while enabling researchers to apply a variety of bioinformatic tools. To access this project, other researchers need to know that leveraging All Of Us GWAS summary statistics requires a secure cloud-based environment, proper tool integration, and standardized workflows to ensure reproducibility and ease of use. This project aims to develop a streamlined pipeline within the All Of Us Researcher Workbench that facilitates the extraction, visualization, and analysis of GWAS data for transcriptome-wide association studies (TWAS). By creating a structured workflow that incorporates established bioinformatics visualization tools (qqman & LocusZoomr) and association tools (S-PrediXcan) for TWAS analyses, this project will enhance data accessibility, promote reproducibility, and support researchers in identifying gene and trait associations across diverse populations. The outcome of this work will contribute to improving the applicability of genomic research to underrepresented groups, ultimately advancing precision medicine.
@@ -28,18 +28,38 @@ A current issue with biomedical and health research is the lack of diversity in 
 
 ## Proposed Solution
 ### Steps
+1. Retrieve GWAS summary statistics from All of Us cloud via a user entered phenotype accession number
+1. Generate a Manhattan plot of GWAS summary statistics
+   1. Install qqman R package into All of Us cloud
+   1. Thin data set to less than 1000000 SNPs
+   1. Format table for qqman input
+   1. Generate final Manhattan plot with qqman R package
+1. Plot significant GWAS loci
+   1. Install LocusZoom R package into All of Us cloud
+   1. Format GWAS summary statistics for LocusZoom input
+   1. Use LocusZoomR to generate Manhattan plot
+      1. Import any necessary linkage disequilibrium reference files
+   1. Isolate most significant GWAS loci
+   1. Identify and filter most significant SNPs to proceed with for further analysis
+1. Run S-PrediXcan to generate TWAS summary statistics
+   1. Install S-PrediXcan into All of Us cloud
+   1. Perform S-PrediXcan analysis
+      1. Import any necessary tissue expression reference files
+1. Generate  a Manhattan plot of TWAS results
+   1. Format S-PrediXcan output for qqman input
+   1. Generate Manhattan plot with qqman R package
 
 ### Workflow
 ![](images/workflow.png)
 
 ### Importance of Tasks
-* Accessing All of Us cloud
-* Retrieving All of Us GWAS summary statistics
-* Uploading bioinformatic tools for use in the cloud in following order;
-  * qqman
-  * LocusZoom
-  * S-PrediXcan
-* Formatting All of Us data for import into bioinformatic tool
-* Retrieving correct output from each tool
-* Pipeline formation and streamlining 
+1. Accessing All of Us cloud
+1. Retrieving All of Us GWAS summary statistics
+1. Uploading bioinformatic tools for use in the cloud in following order;
+1.    qqman
+1.    LocusZoom
+1.    S-PrediXcan
+1. Formatting All of Us data for import into bioinformatic tool
+1. Retrieving correct output from each tool
+1. Pipeline formation and streamlining 
 
