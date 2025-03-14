@@ -56,9 +56,9 @@ A current issue with biomedical and health research is the lack of diversity in 
 1. Accessing All of Us cloud
 1. Retrieving All of Us GWAS summary statistics
 1. Uploading bioinformatic tools for use in the cloud in following order;
-1.    qqman
-1.    LocusZoom
-1.    S-PrediXcan
+   1. qqman
+   1. LocusZoom
+   1. S-PrediXcan
 1. Formatting All of Us data for import into bioinformatic tool
 1. Retrieving correct output from each tool
 1. Pipeline formation and streamlining 
