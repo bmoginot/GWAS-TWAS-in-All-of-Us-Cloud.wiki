@@ -28,38 +28,13 @@ A current issue with biomedical and health research is the lack of diversity in 
 
 ## Proposed Solution
 ### Steps
-1. Retrieve GWAS summary statistics from All of Us cloud via a user entered phenotype accession number
-1. Generate a Manhattan plot of GWAS summary statistics
-   1. Install qqman R package into All of Us cloud
-   1. Thin data set to less than 1000000 SNPs
-   1. Format table for qqman input
-   1. Generate final Manhattan plot with qqman R package
-1. Plot significant GWAS loci
-   1. Install LocusZoom R package into All of Us cloud
-   1. Format GWAS summary statistics for LocusZoom input
-   1. Use LocusZoomR to generate Manhattan plot
-      1. Import any necessary linkage disequilibrium reference files
-   1. Isolate most significant GWAS loci
-   1. Identify and filter most significant SNPs to proceed with for further analysis
-1. Run S-PrediXcan to generate TWAS summary statistics
-   1. Install S-PrediXcan into All of Us cloud
-   1. Perform S-PrediXcan analysis
-      1. Import any necessary tissue expression reference files
-1. Generate  a Manhattan plot of TWAS results
-   1. Format S-PrediXcan output for qqman input
-   1. Generate Manhattan plot with qqman R package
+We propose that our pipeline will allow the user to run a wrapper script that will aid use of the All of Us data in the cloud as well as facilitate the retrieval of GWAS result data.  Given any user entered GWAS phenotype accession number, our script will be able to provide significant variants in the GWAS data as well as visuals of the data: Manhattan plot for visualization of single nucleotide polymorphisms (SNP) in the GWAS data and LocusZoom plots to help visualize SNP association in regard to linkage disequilibrium (LD). To run this pipeline, various dependencies are required beforehand: qqman, LocusZoom, S-PrediXcan, and personal access to the All of Us cloud. 
+
+The first thing our pipeline will do is retrieve summary statistics from the All of Us cloud. The script will prompt the user to enter the phenotype accession number of interest, and retrieve relevant data from the cloud and create a file in a tabular format. From there, the qqman package in R is used to do an initial Manhattan plot of the GWAS statistics from the file previously made. First, however, the data set will need to be thinned down to less than 1,000,000 SNPs to reduce computational memory and time. As well, the file containing the GWAS summary statistics will be properly formatted before it is input into qqman, as the program can only read certain formats. Then, qqman will need to be downloaded in the R script. QQman makes the visual file, and no other R packages are needed. Once the initial Manhattan plot is made, the next analysis in the pipeline involves R package LocusZoom. The filtered data set will then be formatted for LocusZoomer input. LocusZoomer will then generate a Manhattan plot with imported linkage disequilibrium statistics as reference. LocusZoom will generate a plot as its output that isolates the most significant loci, as well as the most significant SNPs given the reference for further analysis. Once the GWAS analyses have been completed, our program will also perform transcriptome-wide association study (TWAS). The first tool we use is S-PrediXcan. S-PrediXcan will first have to be installed into the All of Us cloud workspace like the other tools, and as input will take the filtered GWAS summary statistics as well as necessary tissue expression reference files. Then, S-PrediXcan will be run, and the tool will output a TWAS summary statistic file in tabular format. This file will provide data on gene level associations found with the phenotype of interest.  Finally, the final analysis will be to generate a Manhattan plot of the TWAS summary statistics made using S-PrediXcan and the GWAS summary statistics file from qqman and LocusZoom steps. The TWAS summary statistic file will also have to be reformatted for qqman. QQman will take both files as input and search for overlapping signals between the two. The output from this analysis will be a list of significant SNPs and genes for the data. The final results from our pipeline will be: GWAS summary statistics file,  Manhattan plot of GWAS, LocusZoom plot of significant SNPs, TWAS summary statistics file, TWAS Manhattan plot, and the final file including the SNPs and genes associated with the phenotype of interest.
 
 ### Workflow
 ![](images/workflow.png)
 
 ### Importance of Tasks
-1. Accessing All of Us cloud
-1. Retrieving All of Us GWAS summary statistics
-1. Uploading bioinformatic tools for use in the cloud in following order;
-   1. qqman
-   1. LocusZoom
-   1. S-PrediXcan
-1. Formatting All of Us data for import into bioinformatic tool
-1. Retrieving correct output from each tool
-1. Pipeline formation and streamlining 
+The most important task will be accessing the All of Us database and retrieving the GWAS summary statistics needed for analysis. Once the data is in hand, the next task is to upload the software tools to the All of Us cloud and ensure they work in that environment. Then, we will format the data for each tool, e.g., thinning and tabulating data for qqman. This will be followed by testing the tools to ensure they produce anticipated output. We will prioritize tools earlier on in analysis, so the hierarchy will be qqman → LocusZoomr → S-PediXcan. Once we are convinced the tools are functional, we will format and streamline the pipeline to resolve any bugs and make it user-friendly. 
 
