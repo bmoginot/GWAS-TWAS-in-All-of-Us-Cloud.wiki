@@ -39,4 +39,4 @@ The first thing our pipeline will do is retrieve summary statistics from the All
 The most important task will be accessing the All of Us database and retrieving the GWAS summary statistics needed for analysis. Once the data is in hand, the next task is to upload the software tools to the All of Us cloud and ensure they work in that environment. Then, we will format the data for each tool, e.g., thinning and tabulating data for qqman. This will be followed by testing the tools to ensure they produce anticipated output. We will prioritize tools earlier on in analysis, so the hierarchy will be qqman → LocusZoomr → S-PediXcan. Once we are convinced the tools are functional, we will format and streamline the pipeline to resolve any bugs and make it user-friendly. 
 
 ## Milestones
-
+![](images/Screenshot 2025-03-17 103900.png)
