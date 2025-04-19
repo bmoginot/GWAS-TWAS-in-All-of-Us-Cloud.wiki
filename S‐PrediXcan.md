@@ -1,4 +1,4 @@
-### How to Run S-PrediXcan
+## How to Run S-PrediXcan
 Open up the `predixcan-wrapper` jupyter notebook.
 
 ### Cell 1
