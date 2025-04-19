@@ -35,3 +35,17 @@ To check if a phecode/phecodeX is available for a population of interest, use th
 To view all available phecode/phecodeX for a population of interest, use the following command in the terminal:
 
 `gsutil -u $GOOGLE_PROJECT ls gs://fc-aou-datasets-controlled/AllxAll/v1/ht/ACAF/{pop}/`
+
+## Formatting All of Us GWAS Summary Statistics for qqman, locuszoomr, and S-PrediXcan input
+
+**The following command will:**
+
+`Rscript ~/GWAS-TWAS-in-All-of-Us-Cloud/table_format.R --phecode <phenotype_id> --pop <population_abbreviation>`
+- Save a GWAS Summary Statistics filtered to only include SNPs included in GTEx models to your All of Us workspace bucket for S-PrediXcan input
+- Save a GWAS Summary Statistics merged with rsIDs to your All of Us workspace bucket for qqman and locuszoomr input
+
+*Note 1:* Within command 7 of the table formatting script, `/GWAS-TWAS-in-All-of-Us-Cloud/predixcan_models_varids-effallele.txt.gz` is used as the reference file for SNPs included in the GTEx models and is included in this GitHub repository. Prior to performing analysis, confirm this SNP file aligns with new releases of GTEx models.
+
+https://github.com/idgregga7100/AoU_to_PrediXcan/tree/main can be followed to create updated files.
+
+*Note 2:* The file used as reference for rsIDs is for Genome Reference Consortium Human Build 38 to align with the v8 All of Us release
