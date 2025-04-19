@@ -10,8 +10,8 @@ To change environments select Jupyter Notebook Icon on the right tool bar, selec
 **The following command will:**
 
 `python3 ~/GWAS-TWAS-in-All-of-Us-Cloud/pull_data.py --phecode <phenotype_id> --pop <population_abbreviation>`
-- Save the full GWAS Summary Statistics Hail Table to your All of Us workspace bucket
-- Save a GWAS Summary Statistics Hail Table filtered with high p-value filtered out until the number of SNPs in the table is below 2 million
+- Save the full GWAS Summary Statistics Hail Table to your All of Us workspace bucket [name: `POP_full_PHECODE.tsv`]
+- Save a GWAS Summary Statistics Hail Table filtered with high p-value filtered out until the number of SNPs in the table is below 2 million [name: `POP_filtered_PHECODE.tsv`]
 ------------------------
 **Population Abbreviation Options**
 - META (combination of available populations)
@@ -41,11 +41,12 @@ To view all available phecode/phecodeX for a population of interest, use the fol
 **The following command will:**
 
 `Rscript ~/GWAS-TWAS-in-All-of-Us-Cloud/table_format.R --phecode <phenotype_id> --pop <population_abbreviation>`
-- Save a GWAS Summary Statistics filtered to only include SNPs included in GTEx models to your All of Us workspace bucket for S-PrediXcan input
-- Save a GWAS Summary Statistics merged with rsIDs to your All of Us workspace bucket for qqman and locuszoomr input
+- Save a GWAS Summary Statistics filtered to only include SNPs included in GTEx models to your All of Us workspace bucket for S-PrediXcan input [name: `POP_formatted_gtex_PHECODE.tsv`]
+- Save a GWAS Summary Statistics merged with rsIDs to your All of Us workspace bucket for qqman and locuszoomr input [name: `POP_formatted_filtered_PHECODE.tsv`]
 
 *Note 1:* Within command 7 of the table formatting script, `/GWAS-TWAS-in-All-of-Us-Cloud/predixcan_models_varids-effallele.txt.gz` is used as the reference file for SNPs included in the GTEx models and is included in this GitHub repository. Prior to performing analysis, confirm this SNP file aligns with new releases of GTEx models.
 
 https://github.com/idgregga7100/AoU_to_PrediXcan/tree/main can be followed to create updated files.
 
 *Note 2:* The file used as reference for rsIDs is for Genome Reference Consortium Human Build 38 to align with the v8 All of Us release
+
