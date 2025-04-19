@@ -11,7 +11,7 @@ To change environments select Jupyter Notebook Icon on the right tool bar, selec
 
 `python3 ~/GWAS-TWAS-in-All-of-Us-Cloud/pull_data.py --phecode <phenotype_id> --pop <population_abbreviation>`
 - Save the full GWAS Summary Statistics Hail Table to your All of Us workspace bucket [name: `POP_full_PHECODE.tsv`]
-- Save a GWAS Summary Statistics Hail Table filtered with high p-value filtered out until the number of SNPs in the table is below 2 million [name: `POP_filtered_PHECODE.tsv`]
+- Save a GWAS Summary Statistics Hail Table filtered with high p-value SNPs filtered out until the number of SNPs in the table is below 2 million [name: `POP_filtered_PHECODE.tsv`]
 ------------------------
 **Population Abbreviation Options**
 - META (combination of available populations)
