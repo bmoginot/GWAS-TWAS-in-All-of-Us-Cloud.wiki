@@ -1,7 +1,7 @@
-## How to Run S-PrediXcan
+# How to Run S-PrediXcan
 Open up the `predixcan-wrapper` jupyter notebook.
 
-### Cell 1
+## Cell 1
 Runs a bash script that
 1. downloads and initializes miniconda3
 1. clones MetaXcan GitHub repository, which contains S-PrediXcan
@@ -12,12 +12,12 @@ Runs a bash script that
 
 This cell only needs to be run once
 
-### Cell 2
+## Cell 2
 Shows values that can be passed to the --reference option  
 These correspond to transcriptome model databases and SNP covariance matrices that S-PrediXcan uses as reference  
 Choose a tissue type that fits your input data  
 
-### Cell 3
+## Cell 3
 Runs S-PrediXcan  
 Variables can be changed based on input file, output file, and reference model  
 **Input File:** `POP_formatted_gtex_PHECODE.tsv` file that was created by running `table_format.R`  
