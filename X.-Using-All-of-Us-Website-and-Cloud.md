@@ -40,5 +40,6 @@ On the right, are the different resources you can use and environments you can m
 
 We like to use Jupyter Notebook and choose the language of the Notebook. Jupyter allows for R and Python, these are the only languages we need for this pipeline.<img width="240" alt="image" src="https://github.com/user-attachments/assets/b91b9bad-194f-4222-a2d0-74d88fbe5d7c" />
 
-### now you are ready to write code to start analyzing your data!
+
+** now you are ready to write code to start analyzing your data! **
 
