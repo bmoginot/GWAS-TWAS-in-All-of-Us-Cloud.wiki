@@ -13,7 +13,7 @@ and navigate to the workspaces tab
 ![image](https://github.com/user-attachments/assets/bb596c0e-53af-4167-aa2f-9d8f8014334a)
 
 ***
-# Creating a workspace: 
+# Creating a workspace 
 To create a new workspace, click on the "create a workspace square" 
 <img width="180" alt="image" src="https://github.com/user-attachments/assets/dd84ba80-d109-4311-835a-247940c88023" />
 it will bring you to a page that looks like this: 
