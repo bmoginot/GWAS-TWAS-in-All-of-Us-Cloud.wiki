@@ -1,3 +1,6 @@
+# Overview
+S-PrediXcan is a python tool that imputes TWAS summary statistics from GWAS summary statistics. GWAS summary are retrieved by the wrapper, but they can also be obtained by running the pull_data.py script on its own. This is detailed in [the Wiki](https://github.com/bmoginot/GWAS-TWAS-in-All-of-Us-Cloud/wiki/4.-Retrieve-Summary-Statistics).
+
 # How to Run S-PrediXcan
 Open up the `predixcan-wrapper` jupyter notebook.
 
